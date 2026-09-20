@@ -1250,6 +1250,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 875684218}
+  - component: {fileID: 875684219}
   m_Layer: 5
   m_Name: CursorRing
   m_TagString: Untagged
@@ -1276,6 +1277,25 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &875684219
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 875684217}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 90ab6ae760902534ca8f2f8bb65bd490, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AutoClickerView
+  game: {fileID: 2132443376}
+  cursorPrefab: {fileID: 4352714291014951694, guid: 8db96ec2eef722c4b87597b8cebd6335, type: 3}
+  radius: 220
+  rotationSpeed: 12
+  maxVisibleCursors: 40
+  pokeDistance: 25
+  pokeDuration: 0.15
 --- !u!1 &909013375
 GameObject:
   m_ObjectHideFlags: 0
@@ -1902,6 +1922,7 @@ GameObject:
   - component: {fileID: 1263705961}
   - component: {fileID: 1263705960}
   - component: {fileID: 1263705959}
+  - component: {fileID: 1263705962}
   m_Layer: 5
   m_Name: MarshmallowButton
   m_TagString: Untagged
@@ -2010,6 +2031,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1263705957}
   m_CullTransparentMesh: 1
+--- !u!114 &1263705962
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1263705957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7f78b173c892fc14883a7613bafd9e05, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PunchScale
+  pressedScale: 0.92
+  duration: 0.1
 --- !u!1 &1387360543
 GameObject:
   m_ObjectHideFlags: 0
@@ -3191,6 +3226,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2132443374}
+  - component: {fileID: 2132443376}
+  - component: {fileID: 2132443375}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -3213,6 +3250,62 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2132443375
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132443373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0502e8685e1cc7448b160d1adfd7616, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameHUD
+  game: {fileID: 2132443376}
+  marshmallowButton: {fileID: 1263705959}
+  saveButton: {fileID: 1794580443}
+  menuButton: {fileID: 0}
+  marshmallowsText: {fileID: 1473382443}
+  statsText: {fileID: 305280667}
+  saveStatusText: {fileID: 1789816873}
+  saveStatusDuration: 2
+  clickUpgradeView:
+    button: {fileID: 1387360546}
+    levelText: {fileID: 1011338058}
+    costText: {fileID: 1790040409}
+  autoClickerView:
+    button: {fileID: 581893819}
+    levelText: {fileID: 786370552}
+    costText: {fileID: 1618285664}
+  valueUpgradeView:
+    button: {fileID: 83433521}
+    levelText: {fileID: 414899159}
+    costText: {fileID: 17607837}
+--- !u!114 &2132443376
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2132443373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a6880b2f6df767848ba97ab6a8e980e8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MarshmallowGame
+  menuSceneName: Menu
+  autoClickInterval: 1
+  valueMultiplierPerLevel: 2
+  clickUpgrade:
+    baseCost: 15
+    costGrowth: 1.15
+  autoClickerUpgrade:
+    baseCost: 100
+    costGrowth: 1.15
+  valueUpgrade:
+    baseCost: 1000
+    costGrowth: 6
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
