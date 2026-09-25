@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,24 +8,51 @@ public class MarshmallowGame : MonoBehaviour
     [SerializeField] private string menuSceneName = "Menu";
     [SerializeField, Min(0.05f)] private float autoClickInterval = 1f;
     [SerializeField, Min(1f)] private float valueMultiplierPerLevel = 2f;
+    [SerializeField, Min(0f)] private float maxOfflineHours = 8f;
     [SerializeField] private Upgrade clickUpgrade = new Upgrade(15, 1.15);
     [SerializeField] private Upgrade autoClickerUpgrade = new Upgrade(100, 1.15);
     [SerializeField] private Upgrade valueUpgrade = new Upgrade(1000, 6);
+    [SerializeField] private Building[] buildings =
+    {
+        new Building("Tostador", 500, 3),
+        new Building("Fogata", 5000, 20),
+        new Building("Fábrica de malvas", 60000, 150),
+        new Building("Nube de malva", 700000, 1000),
+        new Building("Portal malva", 8000000, 7000)
+    };
 
-    private float autoClickTimer;
+    private float tickTimer;
 
     public event Action Changed;
     public event Action AutoClicked;
+    public event Action Clicked;
+    public event Action Purchased;
     public event Action<bool> Saved;
 
     public double Marshmallows { get; private set; }
+    public double OfflineEarnings { get; private set; }
+    public TimeSpan OfflineTime { get; private set; }
+
     public Upgrade ClickUpgrade => clickUpgrade;
     public Upgrade AutoClickerUpgrade => autoClickerUpgrade;
     public Upgrade ValueUpgrade => valueUpgrade;
+    public IReadOnlyList<Building> Buildings => buildings;
 
     public double ValueMultiplier => Math.Pow(valueMultiplierPerLevel, valueUpgrade.Level);
     public double ClickValue => (1 + clickUpgrade.Level) * ValueMultiplier;
-    public double PerSecond => autoClickerUpgrade.Level * ClickValue / autoClickInterval;
+
+    public double BuildingsPerSecond
+    {
+        get
+        {
+            double total = 0;
+            foreach (Building building in buildings)
+                total += building.Upgrade.Level * building.BasePerSecond;
+            return total * ValueMultiplier;
+        }
+    }
+
+    public double PerSecond => autoClickerUpgrade.Level * ClickValue / autoClickInterval + BuildingsPerSecond;
 
     private void Awake()
     {
@@ -33,26 +61,37 @@ public class MarshmallowGame : MonoBehaviour
         clickUpgrade.Level = Mathf.Max(0, data.clickLevel);
         autoClickerUpgrade.Level = Mathf.Max(0, data.autoClickerCount);
         valueUpgrade.Level = Mathf.Max(0, data.valueLevel);
+
+        int[] counts = data.buildingCounts ?? Array.Empty<int>();
+        for (int i = 0; i < buildings.Length; i++)
+            buildings[i].Upgrade.Level = i < counts.Length ? Mathf.Max(0, counts[i]) : 0;
+
+        ApplyOfflineEarnings(data.lastSaveUtcTicks);
     }
 
     private void Update()
     {
-        if (autoClickerUpgrade.Level == 0)
+        if (PerSecond <= 0)
         {
-            autoClickTimer = 0f;
+            tickTimer = 0f;
             return;
         }
 
-        autoClickTimer += Time.deltaTime;
-        if (autoClickTimer < autoClickInterval) return;
+        tickTimer += Time.deltaTime;
+        if (tickTimer < autoClickInterval) return;
 
-        int ticks = Mathf.FloorToInt(autoClickTimer / autoClickInterval);
-        autoClickTimer -= ticks * autoClickInterval;
-        AddMarshmallows(ticks * autoClickerUpgrade.Level * ClickValue);
-        AutoClicked?.Invoke();
+        int ticks = Mathf.FloorToInt(tickTimer / autoClickInterval);
+        tickTimer -= ticks * autoClickInterval;
+        AddMarshmallows(ticks * autoClickInterval * PerSecond);
+
+        if (autoClickerUpgrade.Level > 0) AutoClicked?.Invoke();
     }
 
-    public void ClickMarshmallow() => AddMarshmallows(ClickValue);
+    public void ClickMarshmallow()
+    {
+        AddMarshmallows(ClickValue);
+        Clicked?.Invoke();
+    }
 
     public void BuyClickUpgrade() => TryBuy(clickUpgrade);
 
@@ -60,21 +99,46 @@ public class MarshmallowGame : MonoBehaviour
 
     public void BuyValueUpgrade() => TryBuy(valueUpgrade);
 
+    public void BuyBuilding(int index)
+    {
+        if (index < 0 || index >= buildings.Length) return;
+        TryBuy(buildings[index].Upgrade);
+    }
+
     public bool CanAfford(Upgrade upgrade) => Marshmallows >= upgrade.Cost;
 
     public void SaveGame()
     {
+        int[] counts = new int[buildings.Length];
+        for (int i = 0; i < buildings.Length; i++)
+            counts[i] = buildings[i].Upgrade.Level;
+
         bool success = SaveSystem.Save(new SaveData
         {
             marshmallows = Marshmallows,
             clickLevel = clickUpgrade.Level,
             autoClickerCount = autoClickerUpgrade.Level,
-            valueLevel = valueUpgrade.Level
+            valueLevel = valueUpgrade.Level,
+            buildingCounts = counts,
+            lastSaveUtcTicks = DateTime.UtcNow.Ticks
         });
         Saved?.Invoke(success);
     }
 
     public void BackToMenu() => SceneManager.LoadScene(menuSceneName);
+
+    private void ApplyOfflineEarnings(long savedTicks)
+    {
+        if (savedTicks <= 0 || savedTicks > DateTime.UtcNow.Ticks) return;
+
+        TimeSpan elapsed = DateTime.UtcNow - new DateTime(savedTicks, DateTimeKind.Utc);
+        TimeSpan cap = TimeSpan.FromHours(maxOfflineHours);
+        if (elapsed > cap) elapsed = cap;
+
+        OfflineTime = elapsed;
+        OfflineEarnings = elapsed.TotalSeconds * PerSecond;
+        Marshmallows += OfflineEarnings;
+    }
 
     private void TryBuy(Upgrade upgrade)
     {
@@ -83,6 +147,7 @@ public class MarshmallowGame : MonoBehaviour
 
         Marshmallows -= cost;
         upgrade.Level++;
+        Purchased?.Invoke();
         Changed?.Invoke();
     }
 

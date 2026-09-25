@@ -7,4 +7,6 @@ public class SaveData
     public int clickLevel;
     public int autoClickerCount;
     public int valueLevel;
+    public int[] buildingCounts = new int[0];
+    public long lastSaveUtcTicks;
 }
