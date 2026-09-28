@@ -12,7 +12,8 @@ public class MarshmallowGame : MonoBehaviour
     [SerializeField] private Upgrade clickUpgrade = new Upgrade(15, 1.15);
     [SerializeField] private Upgrade autoClickerUpgrade = new Upgrade(100, 1.15);
     [SerializeField] private Upgrade valueUpgrade = new Upgrade(1000, 6);
-    [SerializeField] private Building[] buildings =
+    [SerializeField]
+    private Building[] buildings =
     {
         new Building("Tostador", 500, 3),
         new Building("Fogata", 5000, 20),
@@ -29,7 +30,7 @@ public class MarshmallowGame : MonoBehaviour
     public event Action Purchased;
     public event Action<bool> Saved;
 
-    public double Marshmallows { get; private set; }
+    [SerializeField] public double Marshmallows;
     public double OfflineEarnings { get; private set; }
     public TimeSpan OfflineTime { get; private set; }
 

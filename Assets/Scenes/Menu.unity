@@ -236,6 +236,7 @@ GameObject:
   - component: {fileID: 109908785}
   - component: {fileID: 109908784}
   - component: {fileID: 109908786}
+  - component: {fileID: 109908787}
   m_Layer: 5
   m_Name: PlayButton
   m_TagString: Untagged
@@ -345,6 +346,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &109908787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 109908782}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70e7db25fe1113a4e8b1707edd463153, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSfx
+  sfx: 4
 --- !u!1 &809589760
 GameObject:
   m_ObjectHideFlags: 0
@@ -896,6 +910,7 @@ GameObject:
   - component: {fileID: 1334203982}
   - component: {fileID: 1334203981}
   - component: {fileID: 1334203980}
+  - component: {fileID: 1334203984}
   m_Layer: 5
   m_Name: QuitButton
   m_TagString: Untagged
@@ -1005,6 +1020,19 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1334203984
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1334203979}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70e7db25fe1113a4e8b1707edd463153, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSfx
+  sfx: 4
 --- !u!1 &1494057617
 GameObject:
   m_ObjectHideFlags: 0
@@ -1695,6 +1723,7 @@ GameObject:
   - component: {fileID: 2090024360}
   - component: {fileID: 2090024359}
   - component: {fileID: 2090024361}
+  - component: {fileID: 2090024362}
   m_Layer: 5
   m_Name: NewGameButton
   m_TagString: Untagged
@@ -1804,6 +1833,19 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+--- !u!114 &2090024362
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2090024357}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70e7db25fe1113a4e8b1707edd463153, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ButtonSfx
+  sfx: 4
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
