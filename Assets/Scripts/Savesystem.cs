@@ -17,9 +17,8 @@ public static class SaveSystem
             File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
             return true;
         }
-        catch (Exception e)
+        catch (Exception)
         {
-            Debug.LogError($"No se pudo guardar en {FilePath}: {e.Message}");
             return false;
         }
     }
@@ -33,9 +32,8 @@ public static class SaveSystem
             SaveData data = JsonUtility.FromJson<SaveData>(File.ReadAllText(FilePath));
             return data ?? new SaveData();
         }
-        catch (Exception e)
+        catch (Exception)
         {
-            Debug.LogWarning($"Save corrupto, se empieza de 0: {e.Message}");
             return new SaveData();
         }
     }

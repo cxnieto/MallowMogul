@@ -15,9 +15,8 @@ public static class SettingsSystem
             File.WriteAllText(FilePath, JsonUtility.ToJson(data, true));
             return true;
         }
-        catch (Exception e)
+        catch (Exception)
         {
-            Debug.LogError($"No se pudo guardar la configuración en {FilePath}: {e.Message}");
             return false;
         }
     }
@@ -34,9 +33,8 @@ public static class SettingsSystem
             data.sfxVolume = Mathf.Clamp01(data.sfxVolume);
             return data;
         }
-        catch (Exception e)
+        catch (Exception)
         {
-            Debug.LogWarning($"settings.json corrupto, se usan valores por defecto: {e.Message}");
             return new SettingsData();
         }
     }
