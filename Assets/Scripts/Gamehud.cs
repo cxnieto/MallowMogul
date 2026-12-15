@@ -26,6 +26,7 @@ public class GameHUD : MonoBehaviour
     [SerializeField] private UpgradeView valueUpgradeView;
 
     private Coroutine saveStatusRoutine;
+    private double shownMarshmallows;
 
     private void Awake()
     {
@@ -52,11 +53,25 @@ public class GameHUD : MonoBehaviour
         game.Saved -= ShowSaveStatus;
     }
 
-    private void Start() => Refresh();
+    private void Start()
+    {
+        shownMarshmallows = game.Marshmallows;
+        marshmallowsText.text = $"{NumberFormatter.Format(shownMarshmallows)} malvas";
+        Refresh();
+    }
+
+    private void Update()
+    {
+        double target = game.Marshmallows;
+        if (shownMarshmallows == target) return;
+
+        double step = (target - shownMarshmallows) * Math.Min(1.0, Time.unscaledDeltaTime * 12.0);
+        shownMarshmallows = Math.Abs(target - shownMarshmallows) < 1 ? target : shownMarshmallows + step;
+        marshmallowsText.text = $"{NumberFormatter.Format(shownMarshmallows)} malvas";
+    }
 
     private void Refresh()
     {
-        marshmallowsText.text = $"{NumberFormatter.Format(game.Marshmallows)} malvas";
         statsText.text = $"Por click: {NumberFormatter.Format(game.ClickValue)}    Por segundo: {NumberFormatter.Format(game.PerSecond)}";
 
         RefreshUpgrade(clickUpgradeView, game.ClickUpgrade);
@@ -66,7 +81,7 @@ public class GameHUD : MonoBehaviour
 
     private void RefreshUpgrade(UpgradeView view, Upgrade upgrade)
     {
-        view.button.interactable = game.CanAfford(upgrade);
+        Affordance.Apply(view.button, game.CanAfford(upgrade));
         view.levelText.text = $"Nv. {upgrade.Level}";
         view.costText.text = $"{NumberFormatter.Format(upgrade.Cost)} malvas";
     }
