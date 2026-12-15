@@ -1,0 +1,9 @@
+MALLOW MOGUL
+Design, programming and art: Christian Xavier Nieto
+
+Sprites, background and logo: drawn in code for this game
+
+Fonts
+Fredoka - The Fredoka Project Authors - SIL Open Font License 1.1
+Nunito - The Nunito Project Authors - SIL Open Font License 1.1
+Liberation Sans (TextMesh Pro default) - SIL Open Font License 1.1
