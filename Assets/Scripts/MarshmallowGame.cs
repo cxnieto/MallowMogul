@@ -9,6 +9,7 @@ public class MarshmallowGame : MonoBehaviour
     [SerializeField, Min(0.05f)] private float autoClickInterval = 1f;
     [SerializeField, Min(1f)] private float valueMultiplierPerLevel = 2f;
     [SerializeField, Min(0f)] private float maxOfflineHours = 8f;
+    [SerializeField, Min(5f)] private float autoSaveInterval = 30f;
     [SerializeField] private Upgrade clickUpgrade = new Upgrade(15, 1.15);
     [SerializeField] private Upgrade autoClickerUpgrade = new Upgrade(100, 1.15);
     [SerializeField] private Upgrade valueUpgrade = new Upgrade(1000, 6);
@@ -23,6 +24,7 @@ public class MarshmallowGame : MonoBehaviour
     };
 
     private float tickTimer;
+    private float autoSaveTimer;
 
     public event Action Changed;
     public event Action AutoClicked;
@@ -72,6 +74,13 @@ public class MarshmallowGame : MonoBehaviour
 
     private void Update()
     {
+        autoSaveTimer += Time.unscaledDeltaTime;
+        if (autoSaveTimer >= autoSaveInterval)
+        {
+            autoSaveTimer = 0f;
+            Persist();
+        }
+
         if (PerSecond <= 0)
         {
             tickTimer = 0f;
@@ -108,13 +117,22 @@ public class MarshmallowGame : MonoBehaviour
 
     public bool CanAfford(Upgrade upgrade) => Marshmallows >= upgrade.Cost;
 
-    public void SaveGame()
+    public void SaveGame() => Saved?.Invoke(Persist());
+
+    private void OnApplicationPause(bool paused)
+    {
+        if (paused) Persist();
+    }
+
+    private void OnApplicationQuit() => Persist();
+
+    private bool Persist()
     {
         int[] counts = new int[buildings.Length];
         for (int i = 0; i < buildings.Length; i++)
             counts[i] = buildings[i].Upgrade.Level;
 
-        bool success = SaveSystem.Save(new SaveData
+        return SaveSystem.Save(new SaveData
         {
             marshmallows = Marshmallows,
             clickLevel = clickUpgrade.Level,
@@ -123,10 +141,13 @@ public class MarshmallowGame : MonoBehaviour
             buildingCounts = counts,
             lastSaveUtcTicks = DateTime.UtcNow.Ticks
         });
-        Saved?.Invoke(success);
     }
 
-    public void BackToMenu() => SceneManager.LoadScene(menuSceneName);
+    public void BackToMenu()
+    {
+        Persist();
+        SceneManager.LoadScene(menuSceneName);
+    }
 
     private void ApplyOfflineEarnings(long savedTicks)
     {
