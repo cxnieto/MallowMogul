@@ -7,10 +7,12 @@ public class Building
     [SerializeField] private string displayName;
     [SerializeField] private double basePerSecond;
     [SerializeField] private Upgrade upgrade;
+    [SerializeField] private Sprite icon;
 
     public string DisplayName => displayName;
     public double BasePerSecond => basePerSecond;
     public Upgrade Upgrade => upgrade;
+    public Sprite Icon => icon;
 
     public Building() : this("Edificio", 100, 1) { }
 

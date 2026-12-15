@@ -36,7 +36,8 @@ public class BuildingShopView : MonoBehaviour
                 building.Upgrade.Level,
                 NumberFormatter.Format(building.Upgrade.Cost),
                 NumberFormatter.Format(building.BasePerSecond * game.ValueMultiplier),
-                game.CanAfford(building.Upgrade));
+                game.CanAfford(building.Upgrade),
+                building.Icon);
         }
     }
 }

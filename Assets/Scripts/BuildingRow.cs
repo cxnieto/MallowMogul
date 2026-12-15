@@ -9,15 +9,22 @@ public class BuildingRow : MonoBehaviour
     [SerializeField] private TMP_Text countText;
     [SerializeField] private TMP_Text costText;
     [SerializeField] private TMP_Text rateText;
+    [SerializeField] private Image icon;
 
     public Button Button => button;
 
-    public void Show(string displayName, int count, string cost, string rate, bool affordable)
+    public void Show(string displayName, int count, string cost, string rate, bool affordable, Sprite sprite)
     {
+        if (icon != null)
+        {
+            icon.sprite = sprite;
+            icon.enabled = sprite != null;
+        }
+
         nameText.text = displayName;
         countText.text = count.ToString();
-        costText.text = $"{cost} malvas";
+        costText.text = cost;
         rateText.text = $"+{rate}/s c/u";
-        button.interactable = affordable;
+        Affordance.Apply(button, affordable);
     }
 }
